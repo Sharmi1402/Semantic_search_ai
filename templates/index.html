@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Semantic Search</title>
+</head>
+<body>
+    <h1>Semantic Search Engine</h1>
+
+    <form method="post">
+        <input type="text" name="query" placeholder="Enter your search query" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+        <h2>Top Results:</h2>
+        <ul>
+            {% for score, doc in results %}
+                <li>
+                    <strong>Relevance:</strong> {{ "%.2f"|format(score*100) }}% <br>
+                    {{ doc }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
